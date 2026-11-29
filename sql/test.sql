@@ -1,1 +1,0 @@
-ALTER DATABASE sales_analysis_db RENAME TO sales_analytics_db;

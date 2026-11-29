@@ -49,7 +49,7 @@ Use consistent aggregation rules across SQL and Power BI. In particular, count d
 - **Grain:** one row per order line / product transaction (not one row per order)
 - **Documented size:** 9,994 rows and 21 columns
 - **Database table used by the SQL:** `public.staging_sales`
-- **Database referenced in the report:** `sales_analysis_db`
+- **Database:** `sales_analytics_db`
 - **Date range and currency:** not explicitly documented in the current project materials; confirm from the loaded data before publishing dashboard labels or conclusions.
 
 The CSV includes identifiers, order and shipping dates, customer and geographic attributes, product hierarchy, sales, quantity, discount, and profit. See the [data dictionary](reports/data_dictionary.md) for field descriptions.
@@ -79,6 +79,7 @@ Treat `Row ID` as a source row identifier, not an order count. Keep identifiers 
 │   └── data_quality_report.md
 ├── screenshots/             # Reserved for dashboard images; currently empty
 ├── sql/
+│   ├── create_staging_table.sql
 │   ├── discoveries.sql
 │   ├── duplicates.sql
 │   ├── highest_product_sub_category.sql
@@ -87,8 +88,7 @@ Treat `Row ID` as a source row identifier, not an order count. Keep identifiers 
 │   ├── missing_values.sql
 │   ├── negative_profit.sql
 │   ├── proper_date_check.sql
-│   ├── validate_date_format.sql
-│   └── test.sql
+│   └── validate_date_format.sql
 ├── requirements.md
 └── README.md
 ```
@@ -99,8 +99,8 @@ A PostgreSQL database is expected for running the SQL. Python requirements are n
 
 ### Suggested local workflow
 
-1. Create a PostgreSQL database (the report names `sales_analysis_db`).
-2. Import the CSV into a staging table, preserving the original header/values during ingestion. PostgreSQL `COPY` can load a local file when the database server can access that path; `psql`'s `\\copy` is often more convenient for a client-side file.
+1. Create the PostgreSQL database `sales_analytics_db`.
+2. Run `sql/create_staging_table.sql` to create `public.staging_sales`, then import the CSV while preserving the original values. PostgreSQL `COPY` can load a local file when the database server can access that path; `psql`'s `\\copy` is often more convenient for a client-side file.
 3. Map source column names to the snake_case names expected by the SQL files. Keep identifiers as text, parse dates as dates, and cast `sales`, `quantity`, `discount`, and `profit` to numeric types after validation.
 4. Run the quality checks in `sql/` and review [`reports/data_quality_report.md`](reports/data_quality_report.md). Resolve or explicitly document the repeated transaction before using row-level totals.
 5. Run the exploratory queries and compare results against the definitions above.
@@ -121,7 +121,7 @@ Do not use the SQL checks as a substitute for safe ingestion: several queries ca
 | `sql/proper_date_check.sql` | Intended to check shipping dates against order dates; review the predicate before relying on the result |
 | `sql/discoveries.sql` | Sums profit by region and sorts descending |
 | `sql/highest_product_sub_category.sql` | Sums quantity by sub-category and sorts descending |
-| `sql/test.sql` | Renames a database; this is an administrative statement, not an analysis query, and should only be run intentionally |
+| `sql/create_staging_table.sql` | Creates the public.staging_sales staging table using the expected snake_case column names |
 
 ## Current data-quality findings
 
@@ -160,8 +160,10 @@ These figures are transcribed from the existing report and have not been indepen
 
 ## Reproducibility
 
-The repository currently contains the raw CSV and SQL/report artifacts, but not the PostgreSQL schema/import script, a package lockfile, or a Power BI file. Reproduction therefore requires preparing `public.staging_sales` with the expected columns and compatible types before executing the queries. Do not commit credentials or local environment files; `.env` files are excluded by `.gitignore`.
+The repository includes a PostgreSQL staging-table definition, but no CSV import command, package lockfile, or Power BI file. Create the database `sales_analytics_db`, run `sql/create_staging_table.sql`, load the CSV into `public.staging_sales`, and validate/cast the staged text values before executing analysis queries. Do not commit credentials or local environment files; `.env` files are excluded by `.gitignore`.
 
 ## License and data use
 
 No project license or dataset redistribution terms are documented in this repository. Confirm the applicable terms for the source dataset before redistributing the data or presenting this project as licensed for reuse.
+
+

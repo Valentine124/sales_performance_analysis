@@ -1,4 +1,4 @@
-SELECT DISTINCT
+SELECT
     category,
     COUNT(*) AS occurrences
 FROM

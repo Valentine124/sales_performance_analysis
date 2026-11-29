@@ -1,4 +1,4 @@
-SELECT DISTINCT
+SELECT
     COUNT(*) AS loss_count
 FROM
     public.staging_sales

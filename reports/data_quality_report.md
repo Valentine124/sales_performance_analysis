@@ -1,8 +1,8 @@
-# Data Quality Report
+﻿# Data Quality Report
 
 ## 1. Data Overview
 - Dataset Name: Sample - Superstore
-- Database: sales_analysis_db
+- Database: sales_analytics_db
 - Table: staging_sales
 - Total Records (Row): 9994
 - Total Features (Column): 21
