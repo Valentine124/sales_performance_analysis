@@ -1,4 +1,1 @@
-SELECT
-    COUNT(*) AS total_rows,
-    COUNT(DISTINCT row_id) AS unique_row_ids
-FROM staging_sales;
+ALTER DATABASE sales_analysis_db RENAME TO sales_analytics_db;

@@ -1,18 +1,79 @@
-# Temporary files
+﻿# Temporary files and logs
 *.tmp
+*.temp
 *.log
+*.swp
+*.swo
+*~
 
-# Operating system
+# Operating system metadata
 .DS_Store
+.AppleDouble
+.LSOverride
 Thumbs.db
+ehthumbs.db
 desktop.ini
 
-# Power BI temporary files
-*.pbit
+# Editor and IDE local state
+.vscode/
+.idea/
+*.iml
 
-# Personal environment files
+# Local environment and secrets
 .env
 .env.*
+!.env.example
+!.env.sample
+*.secret
+*.secrets
+secrets/
+credentials/
 
-# Temporary exports
+# Common database credential files
+.pgpass
+.pg_service.conf
+.my.cnf
+.mongodbrc
+redis.conf.local
+
+# Private keys, certificates, and SSH material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.ssh/
+
+# Cloud and CLI credentials
+.aws/credentials
+.aws/config
+.azure/
+.gcloud/
+.config/gcloud/
+
+# Local databases, database backups, and dumps
+*.db
+*.sqlite
+*.sqlite3
 *.bak
+*.backup
+*.dump
+*.dmp
+
+# Temporary exports and generated deliverables
+exports/
+export/
+output/
+tmp/
+temp/
+*.export
+*_export.csv
+*_export.xlsx
+*_export.xls
+*_export.json
+*_export.parquet
+
+# Power BI generated/local files
+*.pbit
+**/localSettings.json
